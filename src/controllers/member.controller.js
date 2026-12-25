@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const Member = require("../models/member.model");
 const Plan = require("../models/plan.model");
-const AsyncHandler = require("../utils/AsyncHandler");
+const asyncHandler = require("../utils/asyncHandler");
 const ApiError = require("../utils/ApiError");
 const ApiResponse = require("../utils/ApiResponse");
 
@@ -45,7 +45,7 @@ async function resolvePresetPlan(planKey = "monthly") {
 
 // @desc    Add a new gym member
 // @route   POST /api/v1/members
-const createMember = AsyncHandler(async (req, res) => {
+const createMember = asyncHandler(async (req, res) => {
   const MemberModel = Member?.Member || Member;
   const PlanModel = Plan?.Plan || Plan;
 
@@ -103,7 +103,7 @@ const createMember = AsyncHandler(async (req, res) => {
 
 // @desc    Get all members (search by name/phone, filter by status)
 // @route   GET /api/v1/members
-const getMembers = AsyncHandler(async (req, res) => {
+const getMembers = asyncHandler(async (req, res) => {
   const { search = "", status = "" } = req.query;
   const filter = {};
 
@@ -127,7 +127,7 @@ const getMembers = AsyncHandler(async (req, res) => {
 
 // @desc    Get single member by ID
 // @route   GET /api/v1/members/:id
-const getMemberById = AsyncHandler(async (req, res) => {
+const getMemberById = asyncHandler(async (req, res) => {
   const { id } = req.params;
 
   if (!mongoose.isValidObjectId(id)) {
@@ -150,7 +150,7 @@ const getMemberById = AsyncHandler(async (req, res) => {
 
 // @desc    Update member profile or status
 // @route   PATCH /api/v1/members/:id
-const updateMember = AsyncHandler(async (req, res) => {
+const updateMember = asyncHandler(async (req, res) => {
   const { id } = req.params;
 
   if (!mongoose.isValidObjectId(id)) {
@@ -182,7 +182,7 @@ const updateMember = AsyncHandler(async (req, res) => {
 
 // @desc    Delete a gym member
 // @route   DELETE /api/v1/members/:id
-const deleteMember = AsyncHandler(async (req, res) => {
+const deleteMember = asyncHandler(async (req, res) => {
   const { id } = req.params;
 
   if (!mongoose.isValidObjectId(id)) {
@@ -201,7 +201,7 @@ const deleteMember = AsyncHandler(async (req, res) => {
 
 // @desc    Get members expiring within N days (default 7)
 // @route   GET /api/v1/members/expiring
-const getExpiringMembers = AsyncHandler(async (req, res) => {
+const getExpiringMembers = asyncHandler(async (req, res) => {
   const MemberModel = Member?.Member || Member;
   if (!MemberModel || typeof MemberModel.find !== "function") {
     throw new ApiError(500, "Member model export check karo (member.model.js)");

@@ -2,13 +2,13 @@ const mongoose = require("mongoose");
 const Payment = require("../models/payment.model");
 const Member = require("../models/member.model");
 const Plan = require("../models/plan.model");
-const AsyncHandler = require("../utils/asyncHandler");
+const asyncHandler = require("../utils/asyncHandler");
 const ApiError = require("../utils/ApiError");
 const ApiResponse = require("../utils/ApiResponse");
 
 // @desc    Record a payment and extend member expiry
 // @route   POST /api/v1/payments
-const createPayment = AsyncHandler(async (req, res) => {
+const createPayment = asyncHandler(async (req, res) => {
   const { memberId, planId, amount, method = "cash", notes = "" } = req.body;
 
   if (!memberId || !planId) {
@@ -81,7 +81,7 @@ const createPayment = AsyncHandler(async (req, res) => {
 
 // @desc    Get payments (optional ?memberId= filter)
 // @route   GET /api/v1/payments
-const getPayments = AsyncHandler(async (req, res) => {
+const getPayments = asyncHandler(async (req, res) => {
   const { memberId } = req.query;
   const filter = {};
 

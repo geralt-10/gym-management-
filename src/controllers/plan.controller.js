@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 const PlanModel = require("../models/plan.model");
-const AsyncHandler = require("../utils/AsyncHandler");
+const asyncHandler = require("../utils/asyncHandler");
 const ApiErrorModule = require("../utils/ApiError");
 const ApiResponseModule = require("../utils/ApiResponse");
 
@@ -10,7 +10,7 @@ const ApiResponse = ApiResponseModule?.ApiResponse || ApiResponseModule;
 
 // @desc    Create a new membership plan
 // @route   POST /api/v1/plans
-const createPlan = AsyncHandler(async (req, res) => {
+const createPlan = asyncHandler(async (req, res) => {
   const { name, durationInDays, price, description } = req.body;
 
   if (!name?.trim() || durationInDays === undefined || price === undefined) {
@@ -43,7 +43,7 @@ const createPlan = AsyncHandler(async (req, res) => {
 
 // @desc    Get all plans (optional ?active=true filter)
 // @route   GET /api/v1/plans
-const getPlans = AsyncHandler(async (req, res) => {
+const getPlans = asyncHandler(async (req, res) => {
   const filter = {};
   if (req.query.active === "true") {
     filter.isActive = true;
@@ -58,7 +58,7 @@ const getPlans = AsyncHandler(async (req, res) => {
 
 // @desc    Update a plan
 // @route   PATCH /api/v1/plans/:id
-const updatePlan = AsyncHandler(async (req, res) => {
+const updatePlan = asyncHandler(async (req, res) => {
   const { id } = req.params;
 
   if (!mongoose.isValidObjectId(id)) {
@@ -99,7 +99,7 @@ const updatePlan = AsyncHandler(async (req, res) => {
 
 // @desc    Toggle plan active/inactive status
 // @route   PATCH /api/v1/plans/:id/toggle
-const togglePlanStatus = AsyncHandler(async (req, res) => {
+const togglePlanStatus = asyncHandler(async (req, res) => {
   const { id } = req.params;
 
   if (!mongoose.isValidObjectId(id)) {
